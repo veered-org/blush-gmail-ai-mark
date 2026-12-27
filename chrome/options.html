@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blush settings</title>
+<link rel="stylesheet" href="options.css"></head><body><main>
+  <h1><img src="icons/48.png" alt="" width="28" height="28">Blush</h1>
+  <label class="row"><span><b>Mark AI-written emails</b><small>Claude's estimate, beside the subject. Needs your own Anthropic key.</small></span><input type="checkbox" class="sw" id="ai"></label>
+  <label class="row"><span><b>Propose replies</b><small>Adds a button under the email. Nothing is ever sent for you. Needs your own Anthropic key.</small></span><input type="checkbox" class="sw" id="replies"></label>
+  <section id="setup" hidden>
+    <p id="n-ai"><b>What the AI mark sends.</b> While it is on, each email you open from another person goes to Anthropic, the company that makes Claude: its subject and that sender's words, not the rest of the thread. Usually under 2 cents per email.</p>
+    <p id="n-replies"><b>What proposed replies send.</b> Only when you press "Propose a reply": the subject and the thread, meaning everyone's words, yours included, with names and dates, plus your notes below. Usually under 5 cents per reply.</p>
+    <p>Anthropic handles this under <a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">its terms</a> and bills your account. Veered receives nothing. Do not use Blush for mail you must not share.</p>
+    <label class="field">Anthropic API key <small>From <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>. Saved on this computer only.</small><input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+    <label class="field">Your other addresses <small>Optional. So Blush knows which emails are yours.</small><input type="text" id="mine" autocomplete="off" spellcheck="false" placeholder="me@work.com, me@home.com"></label>
+    <label class="field" id="f-about">About you, for replies <small>Optional. Your work, your tone, prices or facts you often give. Sent with each reply request.</small><textarea id="about" rows="5" maxlength="4000" placeholder="I run a small bakery. Friendly and brief. Custom cakes need a week's notice."></textarea></label>
+    <div class="buttons"><button type="button" id="agree">Agree and turn on</button><button type="button" id="forget" class="plain">Remove key</button></div>
+  </section>
+  <p id="saved" role="status"></p>
+  <p class="foot"><a href="https://veered.org/gmail-ai-mark/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+</main><script src="options.js"></script></body></html>

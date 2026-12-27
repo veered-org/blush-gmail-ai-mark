@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Blush: AI Mark and Replies for Gmail",
+  "version": "1.0",
+  "description": "Shows whether an email looks written by an AI chatbot, and proposes a reply. Uses your own Anthropic key. Off until you turn it on.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "ai.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "Blush settings",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "homepage_url": "https://veered.org/gmail-ai-mark/",
+  "optional_host_permissions": [
+    "https://api.anthropic.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
